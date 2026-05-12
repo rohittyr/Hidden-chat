@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "bio": { "type": "string" },
+        "isOnline": { "type": "boolean" },
+        "lastSeen": { "type": "number" },
+        "badgeColor": { "type": ["string", "null"] },
+        "isModerator": { "type": ["boolean", "null"] },
+        "moderatorStatus": { "type": ["string", "null"] },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "A conversation between users",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "blockedBy": { "type": "object", "additionalProperties": { "type": "boolean" } },
+        "themeUrl": { "type": ["string", "null"] },
+        "themeSenderBubble": { "type": ["string", "null"] },
+        "themeReceiverBubble": { "type": ["string", "null"] },
+        "lastMessage": { "type": "string" },
+        "lastMessageTime": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["participants", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A message in a chat",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "type": { "type": "string" },
+        "imageUrl": { "type": ["string", "null"] },
+        "videoUrl": { "type": ["string", "null"] },
+        "audioUrl": { "type": ["string", "null"] },
+        "callDuration": { "type": ["number", "null"] },
+        "timestamp": { "type": "number" },
+        "seen": { "type": "boolean" },
+        "reaction": { "type": "string" },
+        "replyTo": { "type": "object" }
+      },
+      "required": ["senderId", "timestamp"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "User uploaded story",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "mediaUrl", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles"
+    },
+    "chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "Chat conversations"
+    },
+    "chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages inside a chat"
+    },
+    "stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "User stories"
+    }
+  }
+}

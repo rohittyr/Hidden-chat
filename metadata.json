@@ -1,0 +1,10 @@
+{
+  "name": "Hidden Love Chat",
+  "description": "A realtime chat application with voice messages, mute feature, video/audio calling UI, AI themes, and image/video sharing.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera",
+    "display-capture"
+  ],
+  "majorCapabilities": []
+}
